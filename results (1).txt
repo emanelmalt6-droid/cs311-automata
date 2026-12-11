@@ -1,0 +1,40 @@
+# Results
+
+Every number here comes from my own run of the program.
+
+## States
+
+| Regular expression | Thompson | PreEA | SufEA | UniEA | UniEA after Section 6 |
+| --- | --- | --- | --- | --- | --- |
+| `(a+b)*ab` | 12 | 4 | 3 | 3 | 3 |
+| `(a+b)*abb` | 14 | 5 | 4 | 4 | 4 |
+| `(a*b+a*ba+a*)*b` | 24 | 5 | 6 | 4 | 2 |
+
+## Transitions
+
+| Regular expression | Thompson | PreEA | SufEA | UniEA | UniEA after Section 6 |
+| --- | --- | --- | --- | --- | --- |
+| `(a+b)*ab` | 14 | 7 | 4 | 4 | 4 |
+| `(a+b)*abb` | 16 | 8 | 5 | 5 | 5 |
+| `(a*b+a*ba+a*)*b` | 33 | 13 | 17 | 10 | 3 |
+
+## The paper's own example
+
+The third row is `(a*b+a*ba+a*)*b`, the example the paper uses throughout. The
+program gives PreEA 5 states, SufEA 6, UniEA 4, and the Section 6 merge takes
+the unified automaton from 4 states down to 2, which are the paper's numbers.
+
+The Thompson automaton comes out 24 states and 33 transitions, where the
+paper's figure has 26 states and 35 transitions. The difference is the union:
+the paper's figure nests two-input unions, this program builds one n-ary union
+node for a union of several symbols. Building the same expression with nested
+two-input unions gives exactly the paper's 26 and 35, so the difference in the
+counts comes from that choice, and both automata accept the same language. Everything built from
+it gives exactly the paper's figures.
+
+## Language check
+
+For each expression, all four constructions were compared with the Thompson
+automaton by an exact equivalence check on the product of the two automata.
+Every comparison came out PASS, so each of them accepts exactly the language of
+the regular expression.
